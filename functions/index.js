@@ -2,11 +2,9 @@ const https = require('https');
 const {onRequest} = require("firebase-functions/v2/https");
 const {logger} = require("firebase-functions/v2");
 
-// API Key abhi bhi hardcoded hai (DEBUGGING KE LIYE)
-// BAAD MEIN SECRET MANAGER WALA TAREQA WAPAS LAGANA HAI
-const OPENAI_API_KEY = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY
-});
+// Use the API key from environment (injected by Firebase Secrets)
+// For local dev set `OPENAI_API_KEY` in your shell before running emulators.
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY;
 
 // Helper function to call OpenAI API
 async function callOpenAI(messages, model = "gpt-3.5-turbo", maxTokens = 1000) {
@@ -75,7 +73,7 @@ exports.generateStoryOpenAI = onRequest(
         region: 'us-central1',
         timeoutSeconds: 300, // Images ke liye timeout barha dein (5 minutes)
         memory: '1GiB',      // Memory bhi barha dein, image processing heavy ho sakti hai
-        // secrets: [...] // YEH ABHI COMMENTED HAI HARDCODED KEY KI WAJAH SE
+        secrets: ['OPENAI_API_KEY'],
     },
     async (req, res) => {
         logger.info("<<<<< AI Story Generator - Cloud Function v2.0 (Image Support Test) >>>>>");
