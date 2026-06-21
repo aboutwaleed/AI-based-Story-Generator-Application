@@ -1,0 +1,40 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "ai-story-generator-project",
+          "appId": "1:941345081053:android:830a22d1b837ea7a983d34",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "ai-story-generator-project",
+          "configurations": {
+            "android": "1:941345081053:android:830a22d1b837ea7a983d34",
+            "ios": "1:941345081053:ios:a25535d25b9b2793983d34",
+            "macos": "1:941345081053:ios:a25535d25b9b2793983d34",
+            "windows": "1:941345081053:web:74e9aafaef2a66c5983d34"
+          }
+        }
+      }
+    }
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": [
+        "node_modules",
+        ".git",
+        "firebase-debug.log",
+        "firebase-debug.*.log",
+        "*.local"
+      ],
+      "predeploy": [
+        
+      ]
+    }
+  ]
+}
